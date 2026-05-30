@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F9F7FD" id="meta-theme-color" />
+  <title>光言 · 情绪陪伴与日记</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="phone-shell" id="app" data-theme="day" role="application" aria-label="光言">
+    <div class="phone-island" aria-hidden="true"></div>
+    <div class="app-bg" aria-hidden="true"></div>
+    <div class="dream-stars" aria-hidden="true"></div>
+
+    <!-- 封面 -->
+    <section class="screen active" id="screen-cover" aria-label="封面">
+      <div class="demo-url-bar hidden" id="demo-url-bar" aria-live="polite"></div>
+      <div class="cover-page" id="cover-page">
+        <div class="cover-logo-wrap">
+          <img class="cover-logo" src="assets/logo-cover.png" width="200" height="200" alt="" />
+        </div>
+        <div class="cover-copy">
+          <p class="cover-line cover-line-1">以光为影</p>
+          <p class="cover-line cover-line-2">以文字为言</p>
+          <div class="cover-divider" aria-hidden="true"></div>
+          <p class="cover-line cover-line-3">接住每一刻情绪</p>
+          <p class="cover-line cover-line-4">...</p>
+        </div>
+        <p class="cover-swipe-hint" id="cover-swipe-hint">左滑进入</p>
+      </div>
+    </section>
+
+    <!-- 登录 -->
+    <section class="screen" id="screen-login" aria-label="登录">
+      <div class="login-page login-milk">
+        <div class="login-form-area">
+          <form class="login-form" id="login-form" autocomplete="on">
+            <label class="sr-only" for="login-user">用户名</label>
+            <input type="text" class="login-field" id="login-user" name="username" placeholder="用户名" required autocomplete="username" />
+            <label class="sr-only" for="login-pass">密码</label>
+            <input type="password" class="login-field" id="login-pass" name="password" placeholder="密码" required autocomplete="current-password" />
+            <button type="submit" class="btn-seal btn-login-main">登录</button>
+          </form>
+        </div>
+        <p class="login-footer-tagline">投递纷扰，收取自愈</p>
+      </div>
+    </section>
+
+    <!-- 首页：光言信封 -->
+    <section class="screen" id="screen-home" aria-label="首页">
+      <div class="home-mood-lines" id="home-mood-lines" aria-hidden="true">
+        <svg class="flow-streams-svg" viewBox="0 0 390 700" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="flowG1" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#B39DDB" stop-opacity="0"/>
+              <stop offset="50%" stop-color="#9575CD" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="#D1C4E9" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="flowG2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#E1BEE7" stop-opacity="0"/>
+              <stop offset="40%" stop-color="#B39DDB" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#7E57C2" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="flow-river" d="M-30,120 C80,180 120,220 200,280 S320,380 420,420" fill="none" stroke="url(#flowG1)" stroke-width="1.2"/>
+          <path class="flow-river delay-1" d="M420,80 C300,160 240,200 160,260 S40,360 -40,400" fill="none" stroke="url(#flowG2)" stroke-width="1"/>
+          <path class="flow-river delay-2" d="M-20,480 C100,440 180,400 260,360 S380,300 420,260" fill="none" stroke="url(#flowG1)" stroke-width="0.9"/>
+          <ellipse class="flow-orbit" cx="195" cy="340" rx="140" ry="95" fill="none" stroke="url(#flowG2)" stroke-width="0.8"/>
+          <ellipse class="flow-orbit orbit-2" cx="195" cy="340" rx="100" ry="68" fill="none" stroke="url(#flowG1)" stroke-width="0.6"/>
+          <path class="flow-river delay-3" d="M195,340 m-120,0 a120,60 0 1,1 240,0 a90,45 0 1,1 -180,0" fill="none" stroke="url(#flowG2)" stroke-width="0.7" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="envelope-stage" id="envelope-stage">
+        <div class="envelope-pile" id="envelope-pile" aria-hidden="true">
+          <div class="pile-envelope" style="--depth:1"></div>
+          <div class="pile-envelope" style="--depth:2"></div>
+          <div class="pile-envelope" style="--depth:3"></div>
+          <div class="pile-envelope" style="--depth:4"></div>
+          <div class="pile-envelope" style="--depth:5"></div>
+        </div>
+        <div class="pile-slip-letter" id="pile-slip-letter" aria-hidden="true">
+          <div class="slip-paper"></div>
+          <span class="slip-glow"></span>
+        </div>
+        <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="光言信封，轻触开信">
+        <div class="envelope-ripple" id="envelope-ripple"></div>
+        <div class="envelope-scene" id="envelope-body">
+          <div class="envelope-paper-inner" id="envelope-paper-inner"></div>
+          <div class="envelope-back"></div>
+          <div class="envelope-side envelope-side-left"></div>
+          <div class="envelope-side envelope-side-right"></div>
+          <div class="envelope-bottom-fold"></div>
+          <div class="envelope-front">
+            <span class="envelope-brand">光言</span>
+            <span class="envelope-brand-sub">LightWord</span>
+          </div>
+          <div class="envelope-flap" id="envelope-flap"></div>
+        </div>
+      </div>
+      </div>
+      <p class="home-hint" id="home-hint">轻触信封开信 · 拆开后今日保持展开</p>
+      <button type="button" class="theme-toggle glass" id="btn-theme-toggle" aria-label="切换昼夜模式">
+        <span class="theme-icon theme-icon-day" aria-hidden="true">☀</span>
+        <span class="theme-icon theme-icon-night" aria-hidden="true">☽</span>
+      </button>
+    </section>
+
+    <!-- 每日一句（滑动退出） -->
+    <div class="letter-overlay" id="letter-overlay" role="dialog" aria-modal="true" aria-label="每日一句">
+      <article class="letter-paper glass" id="letter-paper">
+        <div class="letter-swipe-bar" aria-hidden="true"></div>
+        <p class="letter-date" id="letter-date"></p>
+        <p class="letter-quote" id="letter-quote"></p>
+        <p class="letter-swipe-hint">下滑关闭</p>
+      </article>
+    </div>
+
+    <!-- 写日记 -->
+    <section class="screen" id="screen-diary" aria-label="写日记">
+      <div class="screen-scroll">
+        <div class="diary-quote-card glass" id="diary-quote-card">
+          <span class="diary-quote-label">今日一句 · 对照参考</span>
+          <p class="diary-mini-quote" id="diary-mini-quote"></p>
+          <span class="diary-quote-ref">写下今天时，可以带着这句话</span>
+        </div>
+        <p class="diary-hint">选一种心情，带着这句话写写今天吧</p>
+        <div class="mood-row" id="mood-row" role="group" aria-label="选择心情">
+          <button type="button" class="mood-item" data-mood="joy" aria-label="喜悦">
+            <span class="mood-emoji">😊</span>
+            <span class="mood-label">喜悦</span>
+          </button>
+          <button type="button" class="mood-item" data-mood="calm" aria-label="宁静">
+            <span class="mood-emoji">😌</span>
+            <span class="mood-label">宁静</span>
+          </button>
+          <button type="button" class="mood-item" data-mood="sad" aria-label="感伤">
+            <span class="mood-emoji">😢</span>
+            <span class="mood-label">感伤</span>
+          </button>
+          <button type="button" class="mood-item" data-mood="miss" aria-label="思念">
+            <span class="mood-emoji">🥺</span>
+            <span class="mood-label">思念</span>
+          </button>
+          <button type="button" class="mood-item" data-mood="tired" aria-label="疲惫">
+            <span class="mood-emoji">😴</span>
+            <span class="mood-label">疲惫</span>
+          </button>
+        </div>
+        <div class="diary-write-zone" id="diary-write-zone">
+          <span class="mood-comma" id="mood-comma" aria-hidden="true">，</span>
+          <textarea
+            class="diary-textarea"
+            id="diary-text"
+            rows="8"
+            placeholder="今天，有什么想诉说的吗..."
+            aria-label="日记正文"
+          ></textarea>
+        </div>
+      </div>
+      <div class="diary-actions">
+        <p class="diary-window-tip" id="diary-window-tip"></p>
+        <button type="button" class="btn-seal glass" id="btn-seal" disabled>封上，寄出</button>
+      </div>
+    </section>
+
+    <!-- 装进信封 + 投信口特写 -->
+    <div class="pack-preview" id="pack-preview" aria-hidden="true">
+      <div class="pack-scene" id="pack-scene-normal">
+        <div class="pack-envelope glass" id="pack-envelope">
+          <div class="pack-paper" id="pack-paper">
+            <p class="pack-paper-quote" id="pack-paper-quote"></p>
+            <p class="pack-paper-body" id="pack-paper-body"></p>
+          </div>
+          <div class="pack-flap"></div>
+        </div>
+        <p class="pack-text" id="pack-text">信笺缓缓落入信封…</p>
+      </div>
+    </div>
+
+    <div class="slot-closeup" id="slot-closeup" aria-hidden="true">
+      <div class="slot-closeup-bg"></div>
+      <div class="slot-mailbox-macro">
+        <div class="slot-rim"></div>
+        <div class="slot-hole"></div>
+        <div class="slot-envelope-chip" id="slot-envelope-chip"></div>
+        <div class="slot-glow"></div>
+      </div>
+      <p class="slot-caption">落入记忆信箱投信口</p>
+    </div>
+
+    <!-- 寄出动效 -->
+    <div id="send-overlay" aria-hidden="true">
+      <div class="send-backdrop"></div>
+      <div class="send-orbit-stage" id="send-orbit-stage">
+        <div class="send-orbit-ring" id="send-orbit-ring"></div>
+        <div class="send-mailbox-center glass" id="send-mailbox-center">
+          <div class="send-slot-mini"></div>
+        </div>
+        <div class="mailbox-pulse" id="mailbox-pulse"></div>
+      </div>
+    </div>
+
+    <!-- 记忆信箱 -->
+    <section class="screen" id="screen-crystal" aria-label="记忆信箱">
+      <div class="crystal-bg"></div>
+      <header class="crystal-header" id="crystal-header">
+        <button type="button" class="icon-btn" id="btn-back-home" aria-label="返回">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <h1 class="crystal-title">记忆信箱</h1>
+        <input type="search" class="search-bar" id="crystal-search" placeholder="搜索日记关键词…" aria-label="搜索日记" autocomplete="off" />
+        <button type="button" class="icon-btn" id="btn-search-toggle" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </button>
+      </header>
+      <div class="crystal-search-results hidden" id="crystal-search-results" aria-live="polite"></div>
+      <div class="view-tabs">
+        <button type="button" class="view-tab active" data-view="crystal">信箱</button>
+        <button type="button" class="view-tab" data-view="month">月视图</button>
+        <button type="button" class="view-tab" data-view="stats">心情分析</button>
+      </div>
+      <div class="mood-stats" id="mood-stats">
+        <div class="stats-scroll" id="stats-scroll"></div>
+        <div class="stats-scroll-hint" id="stats-scroll-hint" aria-hidden="true">
+          <div class="stats-scroll-pill" aria-hidden="true"></div>
+        </div>
+      </div>
+      <div class="day-grid" id="day-grid"></div>
+      <div class="mailbox-stage" id="mailbox-main-stage">
+        <div class="crystal-pulse" id="crystal-pulse-ring" aria-hidden="true"></div>
+        <button type="button" class="memory-mailbox glass" id="main-mailbox" aria-label="展开本月信件">
+          <div class="mailbox-pillar"></div>
+          <div class="mailbox-cap">
+            <span class="mailbox-cap-label">记忆信箱</span>
+          </div>
+          <div class="mailbox-body">
+            <div class="mailbox-slot"></div>
+            <div class="mailbox-letters" id="mailbox-letters"></div>
+          </div>
+          <div class="mailbox-door">
+            <div class="mailbox-knob"></div>
+          </div>
+          <div class="mailbox-base"></div>
+        </button>
+        <p id="crystal-month-label" class="mailbox-month-label"></p>
+        <div class="crystal-ring" id="crystal-ring">
+          <div class="ring-orbit" id="ring-orbit"></div>
+        </div>
+      </div>
+      <nav class="month-dots" id="month-dots" aria-label="月份切换"></nav>
+    </section>
+
+    <div class="login-success-flash" id="login-flash">
+      <div class="memory-mailbox glass mini flash-mailbox"></div>
+    </div>
+
+    <!-- 阅读日记 -->
+    <div id="diary-read-overlay" role="dialog" aria-modal="true">
+      <article class="read-paper" id="read-paper">
+        <div class="letter-swipe-bar" aria-hidden="true"></div>
+        <p class="letter-date" id="read-date"></p>
+        <div class="read-mood" id="read-mood"></div>
+        <p class="read-section-label">每日一句</p>
+        <p class="read-quote" id="read-quote"></p>
+        <p class="read-section-label">我的心情</p>
+        <div class="read-body" id="read-body"></div>
+        <button type="button" class="btn-seal glass read-edit-btn hidden" id="btn-read-edit">修改今日信笺</button>
+        <p class="letter-swipe-hint">下滑关闭</p>
+      </article>
+    </div>
+
+    <nav class="fab-dock" id="fab-dock" aria-label="快捷操作">
+      <button type="button" class="fab fab-crystal glass" id="fab-crystal" aria-label="记忆信箱">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M4 4h16v14H4z"/><path d="M4 18h16v2H4z"/><circle cx="12" cy="11" r="2"/>
+        </svg>
+      </button>
+      <button type="button" class="fab fab-write glass" id="fab-write" aria-label="写日记">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+      </button>
+    </nav>
+
+    <!-- 登录抽屉（寄出 / 记忆信箱时触发） -->
+    <div id="login-sheet" role="dialog" aria-modal="true" aria-label="开启专属信箱">
+      <div class="login-card glass">
+        <div class="drawer-pill" id="login-sheet-close" role="button" tabindex="0" aria-label="关闭"></div>
+        <p class="login-guide">想要寄出信件，先开启专属信箱</p>
+        <input type="tel" class="login-field" id="drawer-phone" placeholder="输入手机号码" autocomplete="tel" />
+        <div class="login-row">
+          <input type="text" class="login-field" id="drawer-code" placeholder="输入验证码" autocomplete="one-time-code" />
+          <button type="button" class="btn-code" id="btn-sms-code">获取验证码</button>
+        </div>
+        <button type="button" class="btn-seal glass" id="btn-drawer-confirm">确认开启</button>
+        <p class="login-divider">或使用账号登录</p>
+        <input type="text" class="login-field" id="drawer-user" placeholder="用户名" autocomplete="username" />
+        <input type="password" class="login-field" id="drawer-pass" placeholder="密码" autocomplete="current-password" />
+        <div class="oauth-row">
+          <button type="button" class="oauth-btn" id="btn-oauth-apple" aria-label="Apple 登录">&#63743;</button>
+          <button type="button" class="oauth-btn" id="btn-oauth-wechat" aria-label="微信登录" style="color:#4CAF50;font-size:18px">微</button>
+        </div>
+        <p class="login-legal">演示环境：任意信息即可进入 · <button type="button" class="btn-guest-inline" id="btn-go-full-login">全屏登录</button></p>
+      </div>
+    </div>
+
+    <div class="spark-layer" id="spark-layer" aria-hidden="true"></div>
+    <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
